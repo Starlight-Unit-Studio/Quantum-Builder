@@ -36,6 +36,11 @@ response="$(curl -fsS --max-time 10 "$health_url")" || die "Healthcheck nicht er
 printf '%s' "$response" | grep -q '"ok":true' || die "Healthcheck meldet keinen gesunden Zustand: $response"
 log "HTTP Healthcheck OK: $health_url"
 
+privacy_url="${health_url%/health.php}/privacy.php?lang=en"
+privacy_body="$(curl -fsS --max-time 10 "$privacy_url")" || die "Datenschutzhinweis nicht erreichbar."
+printf '%s' "$privacy_body" | grep -q 'Technical product information' || die 'Datenschutzhinweis fehlt.'
+log 'Oeffentliche Datenschutzseite erreichbar.'
+
 worker_python="$(docker compose exec -T worker python3 --version 2>&1)"
 [[ "$worker_python" == Python* ]] || die 'Build-Worker Python fehlt.'
 docker compose exec -T worker sh -lc 'command -v java >/dev/null && command -v sdkmanager >/dev/null && test -d "$ANDROID_HOME/platforms/android-36"' \

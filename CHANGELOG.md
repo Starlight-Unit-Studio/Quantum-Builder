@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a public, operator-specific privacy notice and login/workspace links; document separate Builder, app and website data paths and add regression checks (#29).
+
 - Records the API-only AI connection decision: endpoint, server-side API key,
   model identifier and a connection check, with provider-neutral product copy.
 - Documents the reusable CoreUI groundwork and the reserved external-adapter
