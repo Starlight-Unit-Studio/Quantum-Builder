@@ -7,6 +7,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
     PATH=/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH
 
+# Android API 37 uses the published minor-qualified platform ID (37.0).
+# Check the actual installed jars, since sdkmanager warnings alone are not proof.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        ca-certificates curl git openjdk-17-jdk-headless python3 sqlite3 unzip zip \
@@ -19,8 +21,10 @@ RUN apt-get update \
     && mv /tmp/android-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest \
     && rm -rf /tmp/android-tools \
     && yes | sdkmanager --licenses >/dev/null \
-    && sdkmanager "platform-tools" "platforms;android-36" "platforms;android-37" \
-        "build-tools;36.0.0" "build-tools;37.0.0"
+    && sdkmanager "platform-tools" "platforms;android-36" "platforms;android-37.0" \
+        "build-tools;36.0.0" "build-tools;37.0.0" \
+    && test -s "$ANDROID_HOME/platforms/android-36/android.jar" \
+    && test -s "$ANDROID_HOME/platforms/android-37.0/android.jar"
 
 WORKDIR /worker
 COPY docker/worker/worker.py /worker/worker.py

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix Android worker SDK installation for the minor-qualified API 37.0 platform ID and assert both platform jars exist; retain API 37 compile/target checks and API 23 support (#31).
+
 - Add a public, operator-specific privacy notice and login/workspace links; document separate Builder, app and website data paths and add regression checks (#29).
 
 - Records the API-only AI connection decision: endpoint, server-side API key,
