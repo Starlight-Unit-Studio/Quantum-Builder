@@ -29,6 +29,7 @@ $authenticated = $auth->isLoggedIn();
       <div class="kicker">TERRAN SYSTEMS · QUANTUM</div>
       <h1>QUANTUM BUILDER</h1>
       <p class="muted">Web-to-native App Provisioning Terminal</p>
+      <p class="muted"><a href="/privacy.php?lang=de" lang="de">Datenschutz</a> | <a href="/privacy.php?lang=en" lang="en">Privacy</a></p>
       <label class="field-label" for="loginEmail">E-Mail</label>
       <input class="field" id="loginEmail" name="email" type="email" autocomplete="username" required>
       <label class="field-label" for="loginPassword">Passwort</label>
@@ -51,6 +52,7 @@ $authenticated = $auth->isLoggedIn();
       <div class="top-actions">
         <span id="systemStatus" class="chip ok-dot">SYSTEM ONLINE</span>
         <span class="chip">v<?= htmlspecialchars(Config::version(), ENT_QUOTES) ?></span>
+        <a class="btn compact" href="/privacy.php?lang=de">Datenschutz / Privacy</a>
         <button id="logoutButton" class="btn compact" type="button">Logout</button>
       </div>
     </header>

@@ -56,6 +56,10 @@ API key and model identifier. Model inference runs at the connected service.
 The [AI connection specification](docs/AI_API_INTEGRATION.md) records the small
 connection surface, provider-neutral description and reusable CoreUI components.
 
+## Privacy and deployment
+
+The public login and workspace link to an operator-specific German/English privacy notice. Publish the actual reviewed plain-text notice in the persistent data directory as described in the [privacy operator guide](docs/PRIVACY_OPERATOR_GUIDE.md). The builder, generated app and target website have separate data flows.
+
 ## Studio quick installer
 
 Like Ember CoreUI, Quantum Builder ships with a single-command SSH installer. It installs/updates the project under `/opt/quantum-builder`, preserves persistent builder state and runs a post-install preflight.

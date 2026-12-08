@@ -17,6 +17,9 @@ jobs:
       - name: PHP syntax
         run: find src public bin tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 
+      - name: Privacy notice regression test
+        run: php tests/test_privacy_notice.php
+
       - name: Profile versioning regression test
         run: php -d zend.assertions=1 -d assert.exception=1 tests/test_profile_versioning.php
 
@@ -93,6 +96,13 @@ jobs:
 
       - name: Web entrypoint smoke test
         run: curl -fsS http://127.0.0.1:8787/ | grep -q 'STΛRLIGHT QUANTUM BUILDER'
+
+      - name: Public privacy notice smoke test
+        run: |
+          curl -fsS http://127.0.0.1:8787/privacy.php?lang=en | grep -q 'Technical product information'
+          curl -fsS -D /tmp/qb-privacy-headers -o /dev/null http://127.0.0.1:8787/privacy.php
+          ! grep -qi '^Set-Cookie:' /tmp/qb-privacy-headers
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8787/privacy.php)" = 405
 
       - name: Container logs on failure
         if: failure()
